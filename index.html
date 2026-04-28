@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstraCore — RTS Sandbox</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0e1a;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      font-family: monospace;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #menu-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    #hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #00ff88;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      line-height: 1.8;
+      pointer-events: none;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      display: none;
+    }
+    #controls-overlay {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #aaa;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 1.5;
+      pointer-events: none;
+      display: none;
+    }
+    /* Action bar — hidden by default, shown on touch devices */
+    #action-bar {
+      display: none;
+    }
+    .touch-device #action-bar {
+      display: flex;
+    }
+    .action-btn.active {
+      background: #00ff88;
+      color: #0a1628;
+      border-color: #00ff88;
+    }
+    /* Small viewports (phones) */
+    @media (max-width: 480px) {
+      #hud { font-size: 11px; padding: 4px 8px; }
+      #controls-overlay { display: none !important; }
+      .action-btn { min-width: 48px !important; min-height: 48px !important; font-size: 14px !important; }
+    }
+    /* Medium viewports (tablets) */
+    @media (min-width: 481px) and (max-width: 1024px) {
+      #hud { font-size: 13px; }
+      .action-btn { min-width: 44px; min-height: 44px; font-size: 13px; }
+    }
+  </style>
+  <script type="module" crossorigin src="assets/index-5_BxOjH4.js"></script>
+</head>
+<body>
+  <canvas id="app-canvas"></canvas>
+  <div id="menu-overlay"></div>
+  <div id="hud"></div>
+  <div id="controls-overlay"></div>
+</body>
+</html>
