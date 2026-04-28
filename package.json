@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "deploy": "gh-pages -d . -x node_modules"
+    "deploy": "gh-pages -d . --dotfiles"
   },
   "repository": {
     "type": "git",
